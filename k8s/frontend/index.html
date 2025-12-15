@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Todo App</title>
+</head>
+<body>
+  <h1>Todo App</h1>
+
+  <input id="task" placeholder="Enter todo" />
+  <button onclick="addTodo()">Add</button>
+
+  <ul id="list"></ul>
+
+  <script>
+    const backendUrl = "/api";
+
+
+    async function loadTodos() {
+      const res = await fetch(backendUrl + "/todos");
+      const todos = await res.json();
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      todos.forEach(t => {
+        const li = document.createElement("li");
+        li.innerText = t.task;
+        list.appendChild(li);
+      });
+    }
+
+    async function addTodo() {
+      const task = document.getElementById("task").value;
+      await fetch(backendUrl + "/todos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ task })
+      });
+      loadTodos();
+    }
+
+    loadTodos();
+  </script>
+</body>
+</html>

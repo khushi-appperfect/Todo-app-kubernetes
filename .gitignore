@@ -1,0 +1,16 @@
+# Node
+node_modules/
+npm-debug.log
+
+# Env files
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Kubernetes secrets (optional but recommended)
+**/secret.yaml
+
+# Docker
+*.log
